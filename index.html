@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Manager ✅</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+
+</head>
+
+<body>
+  
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <h1>Task <span>Manager</span></h1>
+        <div class="date-label" id="dateLabel">Today</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-chip">
+        <div class="stat-dot" style="background:var(--accent2)"></div>
+        <div class="stat-info">
+          <div class="stat-val" id="totalCount">0</div>
+          <div class="stat-lbl">Total</div>
+        </div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-dot" style="background:var(--green)"></div>
+        <div class="stat-info">
+          <div class="stat-val" id="doneCount">0</div>
+          <div class="stat-lbl">Done</div>
+        </div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-dot" style="background:var(--accent)"></div>
+        <div class="stat-info">
+          <div class="stat-val" id="pendingCount">0</div>
+          <div class="stat-lbl">Pending</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span> progress</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Task -->
+  <div class="add-wrap">
+    <div class="add-row">
+      <input class="task-input" id="taskInput" placeholder="Add a new task..." />
+      <button class="add-btn" onclick="addTask()">+</button>
+    </div>
+    <div class="meta-row">
+      <select class="meta-select" id="prioritySelect">
+        <option value="medium">🟡 Medium</option>
+        <option value="high">🔴 High</option>
+        <option value="low">🟢 Low</option>
+      </select>
+      <select class="meta-select" id="categorySelect">
+        <option value="Personal">👤 Personal</option>
+        <option value="Work">💼 Work</option>
+        <option value="Study">📚 Study</option>
+        <option value="Health">💪 Health</option>
+        <option value="Shopping">🛒 Shopping</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+    <button class="filter-btn" onclick="setFilter('pending',this)">Pending</button>
+    <button class="filter-btn" onclick="setFilter('done',this)">Done</button>
+    <button class="filter-btn" onclick="setFilter('high',this)">🔴 High</button>
+    <button class="filter-btn" onclick="setFilter('Work',this)">💼 Work</button>
+    <button class="filter-btn" onclick="setFilter('Study',this)">📚 Study</button>
+  </div>
+
+  <!-- Task List -->
+  <div id="taskList"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+
+</body>
+</html>
